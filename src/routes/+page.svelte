@@ -8,17 +8,22 @@
 
 <!-- Import Font -->
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
 
 <!-- HTML Body -->
- 
+
 <Header />
 
 <PokemonCard />
 
-<ul>
-  <li>{$battleStore[0].name}</li>
-  <li>{$battleStore[1].name}</li>
-</ul>
+<!-- Pokemon [0] to be displayed on LHS -->
+<div class="pokemon0">
+  <div>{$battleStore[0].name}</div>
+</div>
+
+<!-- Pokemon [1] to be displayed on RHS -->
+<div class="pokemon1">
+  <div>{$battleStore[1].name}</div>
+</div>
