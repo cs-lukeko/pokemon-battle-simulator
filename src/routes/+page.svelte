@@ -21,12 +21,16 @@
 
 <Header />
 
+<div id="pokemon-container">
+<!-- "each" block to iterate through both elements of the battleStore array using dexNumber as key -->
 {#each $battleStore as pokemon, index (pokemon.dexNumber)}
-  <div class="pokemon{index}">
+  <!-- displays each pokemon and its information -->
+  <div class="pokemon-display">
     <PokemonCard pokemon = {pokemon} />
     <div>{pokemon.name}</div>
-    <div>Current HP</div>
-    <div>{pokemon.maxHp}</div>
-    <button>Attack</button>
+    <div>HP BAR</div>
+    <div>HP: {pokemon.hp} / {pokemon.maxHp}</div>
+    <button class="attack-button">ATTACK!</button>
   </div>
 {/each}
+</div>
