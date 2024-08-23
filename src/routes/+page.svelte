@@ -3,6 +3,7 @@
   // TODO Your code here
   import { battleStore } from "$lib/js/battle-store.js";
   import Header from "$lib/components/Header.svelte";
+  import PokemonCard from "$lib/components/PokemonCard.svelte";
 </script>
 
 <!-- Import Font -->
@@ -14,6 +15,9 @@
 <!-- HTML Body -->
  
 <Header />
+
+<PokemonCard />
+
 <ul>
   <li>{$battleStore[0].name}</li>
   <li>{$battleStore[1].name}</li>
