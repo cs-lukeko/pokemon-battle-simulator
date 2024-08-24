@@ -7,10 +7,10 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  background-image: url("/background-battle-scene.jpg");
-  background-color: rgb(38, 170, 90); /* Default in case image is unavailable */
+  background-image: url("/background-battle-scene-2.png");
+  background-color: rgb(5, 28, 69); /* Default in case image is unavailable */
   background-repeat: no-repeat;
-  background-size: 100% 100vh;
+  background-size: cover;
 }
 
 /* * {
@@ -37,10 +37,6 @@ body {
 /* For screen sizes 600px width and smaller: */
 
 @media screen and (max-width: 600px) {
-  body {
-    background-size: 100vw 100%;
-  }
-
   #pokemon-container {
     flex-direction: column;
     align-items: center;
