@@ -27,7 +27,6 @@
     <!-- displays each pokemon and its information -->
     <div class="pokemon-display">
       <PokemonCard {pokemon} />
-      <div>{pokemon.name}</div>
       <HpBar {pokemon} />
       <Attack {pokemon} />
     </div>
