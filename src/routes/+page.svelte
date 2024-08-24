@@ -4,8 +4,8 @@
   import { battleStore } from "$lib/js/battle-store.js";
   import Header from "$lib/components/Header.svelte";
   import PokemonCard from "$lib/components/PokemonCard.svelte";
-
-  console.log($battleStore[0].name)
+  import HpBar from "$lib/components/HpBar.svelte";
+  import Attack from "$lib/components/Attack.svelte"
 </script>
 
 <!-- Import Font -->
@@ -22,15 +22,15 @@
 <Header />
 
 <div id="pokemon-container">
-<!-- "each" block to iterate through both elements of the battleStore array using dexNumber as key -->
-{#each $battleStore as pokemon, index (pokemon.dexNumber)}
-  <!-- displays each pokemon and its information -->
-  <div class="pokemon-display">
-    <PokemonCard pokemon = {pokemon} />
-    <div>{pokemon.name}</div>
-    <div>HP BAR</div>
-    <div>HP: {pokemon.hp} / {pokemon.maxHp}</div>
-    <button class="attack-button">ATTACK!</button>
-  </div>
-{/each}
+  <!-- "each" block to iterate through both elements of the battleStore array using dexNumber as key -->
+  {#each $battleStore as pokemon, index (pokemon.dexNumber)}
+    <!-- displays each pokemon and its information -->
+    <div class="pokemon-display">
+      <PokemonCard {pokemon} />
+      <div>{pokemon.name}</div>
+      <HpBar {pokemon} />
+      <div>HP: {pokemon.hp} / {pokemon.maxHp}</div>
+      <Attack {pokemon}/>
+    </div>
+  {/each}
 </div>
