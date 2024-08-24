@@ -29,6 +29,7 @@
       <PokemonCard {pokemon} />
       <HpBar {pokemon} />
       <Attack {pokemon} />
+      <div class="dex-entry">"{pokemon.dexEntry}"</div>
     </div>
   {/each}
 </div>
