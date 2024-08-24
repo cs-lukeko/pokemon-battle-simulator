@@ -29,8 +29,7 @@
       <PokemonCard {pokemon} />
       <div>{pokemon.name}</div>
       <HpBar {pokemon} />
-      <div>HP: {pokemon.hp} / {pokemon.maxHp}</div>
-      <Attack {pokemon}/>
+      <Attack {pokemon} />
     </div>
   {/each}
 </div>

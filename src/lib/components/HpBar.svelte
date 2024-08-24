@@ -1,8 +1,10 @@
 <script>
   export let pokemon;
+  pokemon.hp = 69;
 </script>
 
 <progress id="hp-bar" value={pokemon.hp} max={pokemon.maxHp}></progress>
+<div>HP: {pokemon.hp} / {pokemon.maxHp}</div>
 
 <style>
   #hp-bar {
