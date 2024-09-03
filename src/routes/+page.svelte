@@ -2,10 +2,17 @@
 <script>
   // TODO Your code here
   import { battleStore } from "$lib/js/battle-store.js";
+  import { attack } from "$lib/js/battle-store";
   import Header from "$lib/components/Header.svelte";
   import PokemonCard from "$lib/components/PokemonCard.svelte";
   import HpBar from "$lib/components/HpBar.svelte";
-  import Attack from "$lib/components/Attack.svelte"
+  import Attack from "$lib/components/Attack.svelte";
+
+  // attacker is assigned when the Attack button is clicked via custom event
+  let attacker, defender;
+
+  
+
 </script>
 
 <!-- Import Font -->
@@ -28,7 +35,12 @@
     <div class="pokemon-display">
       <PokemonCard {pokemon} />
       <HpBar {pokemon} />
-      <Attack {pokemon} />
+      <Attack {pokemon} on:attackClicked={(e) => {
+          attacker = e.detail[0];
+          defender = e.detail[1];
+          attack(attacker, defender);
+        }
+      } />
       <div class="dex-entry">"{pokemon.dexEntry}"</div>
     </div>
   {/each}

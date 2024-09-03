@@ -13,8 +13,8 @@ export function attack(attacker, defender) {
   if (!attacker.canAttack) return; // If the attacker can't actually attack, don't do anything.
 
   // TODO Your code here.
-  // -----------------------------------------------------
-  // -----------------------------------------------------
+  
+  console.log(attacker, defender);
 
   // Keep this line at the end of the function to cause the actual
   // Svelte store to update itself properly.
