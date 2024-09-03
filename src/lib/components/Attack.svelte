@@ -33,13 +33,13 @@
     background-color: grey;
   }
 
-  /* Then default class can be overridden if button is hovered or active */
+  /* Then default (normal only) class can be overridden if button is hovered or active */
   .normal:hover {
     background-color: rgb(1, 1, 159);
   }
 
   .normal:active {
-    box-shadow: 0px 3px 3px lightgray;
+    box-shadow: 0px 3px 3px grey;
     transform: scale(1.03);
   }
 </style>

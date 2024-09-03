@@ -8,5 +8,6 @@
     padding: 30px 0px;
     text-align: center;
     box-shadow: 0px 0px 10px 10px rgb(0, 0, 0, 0.7);
+    border-radius: 25px;
   }
 </style>

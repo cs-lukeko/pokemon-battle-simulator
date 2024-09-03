@@ -87,11 +87,21 @@ In this section, write down how you have broken up your UI into different Svelte
 
 _(TODO Your text here)_
 
+Essentially, I have decided to extract elements of my page into separate components when they involve more complex functionality/styling, or when they risk cluttering the main page.svelte file.
+
+There are 5 main elements on my page:
+1. I have kept the Header.svelte component separate as it is a unique part of the page and it is unlikely that I will reuse the CSS styling. For this reason, it is tidier to extract this out into a separate component so that page.svelte is not too cluttered. It also makes future updates of Header.svelte easier - if, in future, I want to make the header static (remain when scrolling down), I could easily navigate to the Header.svelte component, rather than trying to search through the main page.svelte file.
+2. PokemonCard.svelte uses $battleStore to generate two images of random Pokemon. This is a relatively simple component, however, I chose to separate it out so that I could style the Pokemon images locally and separately to the images in the main page.svelte file (e.g. the background image).
+3. HpBar.svelte has been separated out into its own component as there will be some functionality added later to the HP bar that could easily clutter the main page.svelte file. It is tidier to keep the HP bar separate and promotes good separation of concerns.
+4. Attack.svelte is really just a button, however, it does have some complex styling which could easily clutter the main page.svelte file. 
+5. I have added the Pokedex entries at the bottom of each Pokemon card. I think it makes the page more retro and reminiscent of the Pokemon card game. This element is very basic and can be achieved in one line of code, so it remains in the main page.svelte file without cluttering.
+
 ### Git commit message
 
 Once you've completed Step 1, remember to make a git commit! Write down the git commit message you've used to represent the final commit of step 1:
 
 _(TODO Your message here)_
+STEP 1 COMPLETE: Final style changes and written section.
 
 ## Step 2: Game logic _(30 marks total, see mark breakdown below)_
 
