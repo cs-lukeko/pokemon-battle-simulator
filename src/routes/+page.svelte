@@ -33,6 +33,7 @@
     <div class="pokemon-display">
       <PokemonCard {pokemon} />
       <HpBar {pokemon} />
+      <!-- gets information passed up from child (Attack) via event.detail -->
       <Attack {pokemon} on:attackClicked={(e) => {
           attacker = e.detail[0];
           defender = e.detail[1];
@@ -43,7 +44,3 @@
     </div>
   {/each}
 </div>
-
-<button on:click={() =>
-  console.log(attacker, defender)
-  }>Log to console</button>

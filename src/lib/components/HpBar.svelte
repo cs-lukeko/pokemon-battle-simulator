@@ -1,6 +1,5 @@
 <script>
   export let pokemon;
-  pokemon.hp = 69; // placeholder
 </script>
 
 <progress id="hp-bar" value={pokemon.hp} max={pokemon.maxHp}></progress>

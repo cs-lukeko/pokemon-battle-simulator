@@ -13,8 +13,6 @@ export function attack(attacker, defender) {
   if (!attacker.canAttack) return; // If the attacker can't actually attack, don't do anything.
 
   // TODO Your code here.
-  
-  console.log(attacker.name, defender.name);
 
   let maxDamage = Math.floor(Math.random() * 21 + 20); // random integer between 20 and 40 (inclusive)
   let actualDamage = 0;
@@ -22,7 +20,7 @@ export function attack(attacker, defender) {
   if (critChance < 0.1) {
     maxDamage = 40;
   }
-  
+ 
   if (defender.hp < maxDamage) {
     actualDamage = defender.hp;
   }
@@ -30,11 +28,7 @@ export function attack(attacker, defender) {
     actualDamage = maxDamage;
   }
 
-  console.log(defender.hp, actualDamage);
-
   defender.hp -= actualDamage;
-
-  console.log(defender.hp);
 
   attacker.canAttack = false;
   if (defender.hp > 0) {

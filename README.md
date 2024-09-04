@@ -156,6 +156,7 @@ _Example showing the UI successfully updating when an "Attack" button is clicked
 Once you've completed Step 2, remember to make a git commit! Write down the git commit message you've used to represent the final commit of step 2:
 
 _(TODO Your message here)_
+STEP 2 COMPLETE: Finalised attack() functionality and wrote notes.
 
 ## Step 3: Functional HP bar _(15 marks)_
 
