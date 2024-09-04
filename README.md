@@ -177,6 +177,7 @@ _Example showing the HP bar changing, and a color change when below 20% HP._
 Once you've completed Step 3, remember to make a git commit! Write down the git commit message you've used to represent the final commit of step 3:
 
 _(TODO Your message here)_
+STEP 3 COMPLETE: Corrected attack value and styled hp bar to red if <20%.
 
 ## Step 4: Fancy battle animations! _(15 marks for animations, 5 marks for written section - 20 marks total)_
 
