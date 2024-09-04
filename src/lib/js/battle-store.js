@@ -14,7 +14,7 @@ export function attack(attacker, defender) {
 
   // TODO Your code here.
 
-  let maxDamage = Math.floor(Math.random() * 21 + 20); // random integer between 20 and 40 (inclusive)
+  let maxDamage = Math.floor(Math.random() * 11 + 10); // random integer between 10 and 20 (inclusive)
   let actualDamage = 0;
   const critChance = Math.random();
   if (critChance < 0.1) {
