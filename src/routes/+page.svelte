@@ -11,8 +11,6 @@
   // attacker is assigned when the Attack button is clicked via custom event
   let attacker, defender;
 
-  
-
 </script>
 
 <!-- Import Font -->
@@ -45,3 +43,7 @@
     </div>
   {/each}
 </div>
+
+<button on:click={() =>
+  console.log(attacker, defender)
+  }>Log to console</button>

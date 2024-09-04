@@ -14,7 +14,32 @@ export function attack(attacker, defender) {
 
   // TODO Your code here.
   
-  console.log(attacker, defender);
+  console.log(attacker.name, defender.name);
+
+  let maxDamage = Math.floor(Math.random() * 21 + 20); // random integer between 20 and 40 (inclusive)
+  let actualDamage = 0;
+  const critChance = Math.random();
+  if (critChance < 0.1) {
+    maxDamage = 40;
+  }
+  
+  if (defender.hp < maxDamage) {
+    actualDamage = defender.hp;
+  }
+  else {
+    actualDamage = maxDamage;
+  }
+
+  console.log(defender.hp, actualDamage);
+
+  defender.hp -= actualDamage;
+
+  console.log(defender.hp);
+
+  attacker.canAttack = false;
+  if (defender.hp > 0) {
+    defender.canAttack = true;
+  }
 
   // Keep this line at the end of the function to cause the actual
   // Svelte store to update itself properly.

@@ -2,26 +2,31 @@
   import { attack } from "$lib/js/battle-store.js";
   import { battleStore } from "$lib/js/battle-store.js";
   import { createEventDispatcher } from "svelte";
-  export let pokemon, attacker, defender;
+  export let pokemon;
 
   const dispatch = createEventDispatcher();
 
   // confirm which pokemon is the attacker and defender from battleStore
-  if ($battleStore[0].canAttack === true) {
-    attacker = $battleStore[0];
-    defender = $battleStore[1];
-  }
-  else {
-    attacker = $battleStore[1];
-    defender = $battleStore[0];
+  // if ($battleStore[0].canAttack === true) {
+  //   attacker = $battleStore[0];
+  //   defender = $battleStore[1];
+  // }
+  // else {
+  //   attacker = $battleStore[1];
+  //   defender = $battleStore[0];
+  // }
+
+  function checkId(defender) {
+    console.log(pokemon);
+    return pokemon.dexNumber != defender.dexNumber;
   }
 
   function handleAttack() {
     // only if attack button is available, i.e. don't handleClick if button is greyed out
-    if (pokemon.canAttack === true) { 
-      dispatch("attackClicked", [attacker, defender]);
+    if (pokemon.canAttack === true) {
+      dispatch("attackClicked", [pokemon, $battleStore.find(checkId)]);
     }
-  } 
+  }
 </script>
 
 <div id="attack-button-div">
@@ -29,7 +34,8 @@
     id="attack-button"
     class:normal={pokemon.canAttack == true}
     class:disabled={pokemon.canAttack == false}
-    on:click={() => handleAttack()}>
+    on:click={() => handleAttack()}
+  >
     ATTACK!
   </button>
 </div>
