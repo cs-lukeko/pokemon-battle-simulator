@@ -3,7 +3,7 @@
 </script>
 
 <div>{pokemon.name}</div>
-<img src={pokemon.imageUrl} alt={pokemon.name} />
+<img src={pokemon.imageUrl} alt={pokemon.name} class:fainted={pokemon.hp == 0} />
 
 <style>
     div {
@@ -16,5 +16,9 @@
         border-style: double;
         width: 250px;
         height: 250px;
+    }
+
+    .fainted {
+        border-color: red;
     }
 </style>
