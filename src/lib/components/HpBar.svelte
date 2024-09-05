@@ -7,14 +7,30 @@
 
 <style>
   #hp-bar {
+    appearance: none; /* resets default progress bar appearance */
     padding: 0px;
-    height: 2em;
+    height: 1em;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 15px;
+    margin-bottom: 5px;
   }
 
-  .bar-low-health {
-    accent-color: red;
+  progress::-webkit-progress-bar {
+    /* styling for the progress bar OUTER (background)*/
+    background-color: white;
+    border-radius: 10px;
+  }
+
+  progress::-webkit-progress-value {
+    /* styling for the progress bar INNER (part that moves)*/
+    background-color: #52ab59;
+    border-radius: 10px;
+    transition: width 0.2s linear;
+  }
+
+  /* makes hp bar red when hp is <20% */
+  .bar-low-health::-webkit-progress-value {
+    background-color: red;
   }
 
   .hp-low-health {
