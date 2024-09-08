@@ -76,11 +76,11 @@ export const pokedex = [
     maxHp: 100
   },
   {
-    name: "Metapod",
+    name: "MetaGod",
     dexNumber: 11,
-    dexEntry: "This Pokémon is vulnerable to attack while its shell is soft, exposing its weak and tender body.",
+    dexEntry: "Nothing can defeat the MetaGod.",
     imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/11.png",
-    maxHp: 100
+    maxHp: 9999
   },
   {
     name: "Butterfree",
