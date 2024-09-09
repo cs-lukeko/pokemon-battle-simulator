@@ -2,8 +2,8 @@
   export let pokemon;
 </script>
 
-<progress id="hp-bar" value={pokemon.hp} max={pokemon.maxHp} class:bar-low-health={pokemon.hp < pokemon.maxHp * 0.2}></progress>
-<div class:hp-low-health={pokemon.hp < pokemon.maxHp * 0.2}>HP: {pokemon.hp} / {pokemon.maxHp}</div>
+<progress id="hp-bar" value={pokemon.hp} max={pokemon.maxHp} class:bar-low-health={pokemon.hp <= pokemon.maxHp * 0.2}></progress>
+<div class:hp-low-health={pokemon.hp <= pokemon.maxHp * 0.2}>HP: {pokemon.hp} / {pokemon.maxHp}</div>
 
 <style>
   #hp-bar {
@@ -31,9 +31,24 @@
   /* makes hp bar red when hp is <20% */
   .bar-low-health::-webkit-progress-value {
     background-color: red;
+    animation: flash infinite 0.5s;
   }
 
+  /* HP text red when low */
   .hp-low-health {
     color: red;
+    animation: flash infinite 0.5s;
+  }
+
+  @keyframes flash {
+    0% { 
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
   }
 </style>
