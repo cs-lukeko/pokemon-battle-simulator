@@ -7,6 +7,7 @@
   import PokemonCard from "$lib/components/PokemonCard.svelte";
   import HpBar from "$lib/components/HpBar.svelte";
   import Attack from "$lib/components/Attack.svelte";
+  import Music from "$lib/components/Music.svelte";
 
   // attacker is assigned when the Attack button is clicked via custom event
   let attacker, defender;
@@ -25,6 +26,8 @@
 <!-- HTML Body -->
 
 <Header />
+
+<Music />
 
 <div id="pokemon-container">
   <!-- "each" block to iterate through both elements of the battleStore array using dexNumber as key -->
