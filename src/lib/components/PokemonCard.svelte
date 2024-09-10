@@ -1,5 +1,6 @@
 <script>
   export let pokemon;
+  pokemon.isWinner = false;
 </script>
 
 <div id="pokemon-name">{pokemon.name}</div>
@@ -9,6 +10,7 @@
     src={pokemon.imageUrl}
     alt={pokemon.name}
     class:fainted={pokemon.hp == 0}
+    class:winner={pokemon.isWinner === true}
   />
   <img
     class="defeat-img"
@@ -17,6 +19,13 @@
     width="250"
     class:fainted={pokemon.hp == 0}
   />
+  <img
+  class="winner-img"
+  src="/king.png"
+  alt="Winner."
+  width="250"
+  class:winner={pokemon.isWinner === true}
+/>
 </div>
 
 <style>
@@ -27,12 +36,12 @@
   #pokemon-square {
     padding: 0; /* reset default div padding */
     position: relative; /* container position must be relative */
-    height: 275px;
-    width: 275px;
+    height: 290px;
+    width: 290px;
   }
 
   .pokemon-img {
-    border: 3px black solid;
+    border: 10px black solid;
     border-radius: 5px;
     border-style: double;
     width: 250px;
@@ -49,7 +58,7 @@
     top: 50%; 
     left: 50%;
     transform: translate(-50%, -50%); /* the three lines above are required to centre the defeat image on top of the pokemon image */
-    animation: fadeIn 3s; /* runs the animation "fadeIn" which is specified in @keyframes below */
+    animation: defeatFadeIn 3s; /* runs the animation "fadeIn" which is specified in @keyframes below */
     animation-timing-function: ease-in-out;
   }
 
@@ -64,7 +73,25 @@
     transition: all 3s linear;
   }
 
-  @keyframes fadeIn {
+  .winner-img {
+    display: none;
+    position:absolute;
+    z-index: 2;
+    width: 75px;
+    top: 0%; 
+    left: 50%;
+    transform: translate(-50%, 0%);
+    animation: winnerFadeIn 3s;
+    animation-timing-function: ease-in-out;
+  }
+
+  .winner {
+    display: grid;
+    transition: all 3s linear;
+    border-color: green;
+  }
+
+  @keyframes defeatFadeIn {
     0% { /* start of animation */
       opacity: 0;
       top: 100%;
@@ -72,6 +99,17 @@
     100% { /* end of animation */
       opacity: 1;
       top: 50%;
+    }
+  }
+
+  @keyframes winnerFadeIn {
+    0% {
+      opacity: 0;
+      top: -50%;
+    }
+    100% {
+      opacity: 1;
+      top: 0%;
     }
   }
 </style>

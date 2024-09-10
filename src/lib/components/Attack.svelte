@@ -1,6 +1,5 @@
 <script>
-  import { attack } from "$lib/js/battle-store.js";
-  import { battleStore } from "$lib/js/battle-store.js";
+  import { battleStore, attack } from "$lib/js/battle-store.js";
   import { createEventDispatcher } from "svelte";
   export let pokemon;
 
@@ -17,7 +16,14 @@
     }
   }
 
-  // NOTES for revision
+  function checkWinner() {
+    const defender = $battleStore.find(checkId);
+    if (defender.hp === 0) {
+      dispatch("winnerDecided", pokemon);
+    }
+  }
+
+// NOTES for revision
 // to successfully implement the attack() function, three files were altered: +page.svelte, Attack.svelte, and battle-store.js
 // 0. [CHILD] import createEventDispatcher to enable custom events
 // 1. [CHILD] create a regular click event for when the attack button is clicked, then run a function to handle the click event
@@ -34,6 +40,7 @@
     class:normal={pokemon.canAttack == true}
     class:disabled={pokemon.canAttack == false}
     on:click={() => handleAttack()}
+    on:click={() => checkWinner()}
   >
     ATTACK!
   </button>
@@ -71,4 +78,3 @@
     transform: scale(1.03);
   }
 </style>
-

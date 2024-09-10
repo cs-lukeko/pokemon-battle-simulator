@@ -1,8 +1,7 @@
 <!-- JS Script -->
 <script>
   // TODO Your code here
-  import { battleStore } from "$lib/js/battle-store.js";
-  import { attack } from "$lib/js/battle-store";
+  import { battleStore, attack } from "$lib/js/battle-store.js";
   import Header from "$lib/components/Header.svelte";
   import PokemonCard from "$lib/components/PokemonCard.svelte";
   import HpBar from "$lib/components/HpBar.svelte";
@@ -37,12 +36,16 @@
       <PokemonCard {pokemon} />
       <HpBar {pokemon} />
       <!-- gets information passed up from child (Attack) via event.detail -->
-      <Attack {pokemon} on:attackClicked={(e) => {
+      <Attack {pokemon} 
+        on:attackClicked={(e) => {
           attacker = e.detail[0];
           defender = e.detail[1];
           attack(attacker, defender);
-        }
-      } />
+        }}
+        on:winnerDecided={(e) => {
+          pokemon.isWinner = true;
+        }}
+      />
       <div class="dex-entry">"{pokemon.dexEntry}"</div>
     </div>
   {/each}
