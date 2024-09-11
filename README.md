@@ -224,6 +224,7 @@ The additional fancy battle features I added were:
 5. HP flashes when below 20% (animation, @keyframes)
 6. Damage value displayed then rises and fades (animation, position, @keyframes)
 7. Togglable music
+8. Reset button to reset current matchup without refreshing page
 
 ### Git commit message
 

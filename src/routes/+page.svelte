@@ -7,6 +7,7 @@
   import HpBar from "$lib/components/HpBar.svelte";
   import Attack from "$lib/components/Attack.svelte";
   import Music from "$lib/components/Music.svelte";
+  import Reset from "$lib/components/Reset.svelte";
 
   // attacker is assigned when the Attack button is clicked via custom event
   let attacker, defender;
@@ -50,3 +51,5 @@
     </div>
   {/each}
 </div>
+
+<Reset {attacker} {defender} />

@@ -78,7 +78,7 @@ function getTwoRandomPokemon() {
  * @param {*} attacker the attacking pokemon
  * @param {*} defender the defending pokemon
  */
-function updateBattleStore(attacker, defender, actualDamage) {
+export function updateBattleStore(attacker, defender, actualDamage) {
   if (actualDamage === 40) {
     actualDamage = "Critical Hit!";
   }
