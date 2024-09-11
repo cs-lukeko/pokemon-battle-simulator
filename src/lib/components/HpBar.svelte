@@ -2,8 +2,20 @@
   export let pokemon;
 </script>
 
-<progress id="hp-bar" value={pokemon.hp} max={pokemon.maxHp} class:bar-low-health={pokemon.hp <= pokemon.maxHp * 0.2}></progress>
-<div class:hp-low-health={pokemon.hp <= pokemon.maxHp * 0.2}>HP: {pokemon.hp} / {pokemon.maxHp}</div>
+<div class="hp-container">
+  <progress
+    id="hp-bar"
+    value={pokemon.hp}
+    max={pokemon.maxHp}
+    class:bar-low-health={pokemon.hp <= pokemon.maxHp * 0.2}
+  ></progress>
+  <div class:damage-received={pokemon.isDefender} class:default-hp={pokemon.isDefender == null || pokemon.isDefender === false}>
+    {pokemon.damageReceived}
+  </div>
+</div>
+<div class:hp-low-health={pokemon.hp <= pokemon.maxHp * 0.2}>
+  HP: {pokemon.hp} / {pokemon.maxHp}
+</div>
 
 <style>
   #hp-bar {
@@ -40,8 +52,27 @@
     animation: flash infinite 0.5s;
   }
 
+  .default-hp {
+    display: none;
+  }
+
+  .hp-container {
+    position: relative;
+  }
+
+  .damage-received {
+    color: red;
+    position: absolute;
+    right: 0;
+    z-index: 3;
+    opacity: 1;
+    transform: translate(0%, -85%);
+    animation: riseAndFade 2s forwards;
+    animation-timing-function: linear;
+  }
+
   @keyframes flash {
-    0% { 
+    0% {
       opacity: 0;
     }
     50% {
@@ -49,6 +80,23 @@
     }
     100% {
       opacity: 0;
+    }
+  }
+
+  @keyframes riseAndFade {
+    0% {
+      display: inline;
+      top: 82%;
+      opacity: 1;
+    }
+    20% {
+      top: 82%;
+      opacity: 1;
+    }
+    100% {
+      top: -40%;
+      opacity: 0;
+      /* display: none; */
     }
   }
 </style>

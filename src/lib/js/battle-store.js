@@ -37,7 +37,7 @@ export function attack(attacker, defender) {
 
   // Keep this line at the end of the function to cause the actual
   // Svelte store to update itself properly.
-  updateBattleStore(attacker, defender);
+  updateBattleStore(attacker, defender, actualDamage);
 }
 
 // Can be uncommented for debug purposes. Will log to the console everytime the store is updated.
@@ -78,11 +78,17 @@ function getTwoRandomPokemon() {
  * @param {*} attacker the attacking pokemon
  * @param {*} defender the defending pokemon
  */
-function updateBattleStore(attacker, defender) {
+function updateBattleStore(attacker, defender, actualDamage) {
+  if (actualDamage === 40) {
+    actualDamage = "Critical Hit!";
+  }
+  else {
+    actualDamage = -actualDamage;
+  }
   battleStore.update((battlers) =>
     battlers.map((p) => {
-      if (p.dexNumber === attacker.dexNumber) return { ...attacker };
-      else if (p.dexNumber === defender.dexNumber) return { ...defender };
+      if (p.dexNumber === attacker.dexNumber) return { ...attacker, isDefender: false };
+      else if (p.dexNumber === defender.dexNumber) return { ...defender, damageReceived: actualDamage, isDefender: true };
       else return p;
     })
   );

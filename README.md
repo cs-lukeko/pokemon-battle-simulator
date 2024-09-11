@@ -216,6 +216,14 @@ Your animation - or combination of animations - must use **at least three** of t
 In the space below, write an explanation detailing _what_ animations you implemented in this step, _how_ you achieved those animations, and _why_ you chose to do it that way.
 
 _(TODO Your text here)_
+The additional fancy battle features I added were:
+1. A smooth HP bar (transition)
+2. Crown appears on winner (animation, position, @keyframes, custom event)
+3. "Defeat" message appears on loser (animation, position, @keyframes)
+4. Pokemon borders change colour to also signal winner and loser (transition)
+5. HP flashes when below 20% (animation, @keyframes)
+6. Damage value displayed then rises and fades (animation, position, @keyframes)
+7. Togglable music
 
 ### Git commit message
 
