@@ -8,8 +8,12 @@
     value={pokemon.hp}
     max={pokemon.maxHp}
     class:bar-low-health={pokemon.hp <= pokemon.maxHp * 0.2}
+    class:was-attacked={pokemon.isDefender == true}
   ></progress>
-  <div class:damage-received={pokemon.isDefender} class:default-hp={pokemon.isDefender == null || pokemon.isDefender === false}>
+  <div
+    class:damage-received={pokemon.isDefender}
+    class:default-hp={pokemon.isDefender == null || pokemon.isDefender === false}
+  >
     {pokemon.damageReceived}
   </div>
 </div>
@@ -37,7 +41,7 @@
     /* styling for the progress bar INNER (part that moves)*/
     background-color: #52ab59;
     border-radius: 10px;
-    transition: width 0.2s linear;
+    transition: width 0.5s linear;
   }
 
   /* makes hp bar red when hp is <20% */
@@ -67,7 +71,12 @@
     z-index: 3;
     opacity: 1;
     transform: translate(0%, -85%);
-    animation: riseAndFade 2s forwards;
+    animation: riseAndFade 1.5s forwards;
+    animation-timing-function: linear;
+  }
+
+  .was-attacked {
+    animation: fade 0.5s forwards;
     animation-timing-function: linear;
   }
 
@@ -89,14 +98,23 @@
       top: 82%;
       opacity: 1;
     }
-    20% {
+    10% {
       top: 82%;
       opacity: 1;
     }
     100% {
       top: -40%;
       opacity: 0;
-      /* display: none; */
+    }
+  }
+
+  @keyframes fade {
+    0% {
+      border: 1px solid red;
+      border-radius: 30px;
+    }
+    100% {
+      border: 1px solid rgba(255, 0, 0, 0);
     }
   }
 </style>
