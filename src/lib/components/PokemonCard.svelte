@@ -20,12 +20,12 @@
     class:fainted={pokemon.hp == 0}
   />
   <img
-  class="winner-img"
-  src="/king.png"
-  alt="Winner."
-  width="250"
-  class:winner={pokemon.isWinner === true}
-/>
+    class="winner-img"
+    src="/king.png"
+    alt="Winner."
+    width="250"
+    class:winner={pokemon.isWinner === true}
+  />
 </div>
 
 <style>
@@ -55,10 +55,11 @@
     display: none; /* hides image until it is triggered by conditional css class */
     position: absolute; /* images' position must be absolute compared to the container to allow overlapping */
     z-index: 2; /* sets defeat image on layer 2 (in front) */
-    top: 50%; 
+    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%); /* the three lines above are required to centre the defeat image on top of the pokemon image */
-    animation: defeatFadeIn 3s; /* runs the animation "fadeIn" which is specified in @keyframes below */
+    transform: translate(-50%, -50%); 
+    /* the three lines above are required to centre the defeat image on top of the pokemon image */
+    animation: defeatFadeIn 3s; /* runs the animation "defeatFadeIn" which is specified in @keyframes below */
     animation-timing-function: ease-in-out;
   }
 
@@ -75,10 +76,10 @@
 
   .winner-img {
     display: none;
-    position:absolute;
+    position: absolute;
     z-index: 2;
     width: 75px;
-    top: 0%; 
+    top: 0%;
     left: 50%;
     transform: translate(-50%, 0%);
     animation: winnerFadeIn 3s;
@@ -92,11 +93,13 @@
   }
 
   @keyframes defeatFadeIn {
-    0% { /* start of animation */
+    0% {
+      /* start of animation */
       opacity: 0;
       top: 100%;
     }
-    100% { /* end of animation */
+    100% {
+      /* end of animation */
       opacity: 1;
       top: 50%;
     }

@@ -89,12 +89,13 @@ _(TODO Your text here)_
 
 Essentially, I have decided to extract elements of my page into separate components when they involve more complex functionality/styling, or when they risk cluttering the main page.svelte file.
 
-There are 5 main elements on my page:
+There are 6 main elements on my page:
 1. I have kept the Header.svelte component separate as it is a unique part of the page and it is unlikely that I will reuse the CSS styling. For this reason, it is tidier to extract this out into a separate component so that page.svelte is not too cluttered. It also makes future updates of Header.svelte easier - if, in future, I want to make the header static (remain when scrolling down), I could easily navigate to the Header.svelte component, rather than trying to search through the main page.svelte file.
 2. PokemonCard.svelte uses $battleStore to generate two images of random Pokemon. This is a relatively simple component, however, I chose to separate it out so that I could style the Pokemon images locally and separately to the images in the main page.svelte file (e.g. the background image).
 3. HpBar.svelte has been separated out into its own component as there will be some functionality added later to the HP bar that could easily clutter the main page.svelte file. It is tidier to keep the HP bar separate and promotes good separation of concerns.
-4. Attack.svelte is really just a button, however, it does have some complex styling which could easily clutter the main page.svelte file. 
+4. Attack.svelte is really just a button, however, it has some complex functionality and styling which would easily clutter the main page.svelte file. 
 5. I have added the Pokedex entries at the bottom of each Pokemon card. I think it makes the page more retro and reminiscent of the Pokemon card game. This element is very basic and can be achieved in one line of code, so it remains in the main page.svelte file without cluttering.
+6. The reset button at the bottom has some complex functionality that isn't necessary on the main page.svelte file. It makes sense to extract this out as it is pretty obvious what the reset button does without having to look at the code for it.
 
 ### Git commit message
 
@@ -216,6 +217,9 @@ Your animation - or combination of animations - must use **at least three** of t
 In the space below, write an explanation detailing _what_ animations you implemented in this step, _how_ you achieved those animations, and _why_ you chose to do it that way.
 
 _(TODO Your text here)_
+
+_What_ and _How_:
+
 The additional fancy battle features I added were:
 1. A smooth HP bar (transition)
 2. Crown appears on winner (animation, position, @keyframes, custom event)
@@ -225,13 +229,22 @@ The additional fancy battle features I added were:
 6. Damage value displayed then rises and fades (animation, position, @keyframes)
 7. Outline around HP bar while HP is dropping (animation, @keyframes)
 8. Togglable music
-9. Reset button to reset current matchup without refreshing page
+9. Reset button to reset current matchup without refreshing page, with random initial attacker
+
+_Why_
+
+The design of my web app is inspired by the Gen 1 Pokemon video games. I tried to use elements reminiscent of those games, such as thick borders, 8-bit font, 8-bit music, flashing HP, 8-bit style background, etc. I think this makes the app more immersive and engaging, especially for any users who have played the original Pokemon gameboy games. 
+
+For most of the animations, I chose to use the animations/@keyframes tools because they are fairly straight forward and allow you to manipulate the exact elements and timings you want. Positioning was required for the crown/defeat images being overlaid on the pokemon image, and also for the damage being shown then drifting away - positioning was the best way to direct the elements exactly where you wanted them to be on the page.
+
+Given more time, I would have loved to implement a "heal" button that heals 15 HP instead of using an attack that turn. Also would have liked to play different music depending on the battle state e.g. low health, victory.
 
 ### Git commit message
 
-Once you've completed Step 3, remember to make a git commit! Write down the git commit message you've used to represent the final commit of step 3:
+Once you've completed Step 4, remember to make a git commit! Write down the git commit message you've used to represent the final commit of step 4:
 
-_(TODO Your message here)_
+_(TODO Your message here)_ 
+STEP 4 COMPLETE: Adjusted background image, and final written sections and comments.
 
 ## Final Step: GenAI Usage
 
@@ -245,8 +258,8 @@ There's no mode coding for the assignment - you're done 🥳 However, please wri
 
 ### Your answer
 
-1. _TODO Your Answer Here_
+1. Yes I used Chat GPT.
 
-2. _TODO Your Answer Here_
+2. I used it on two occasions: 1) to generate a nice 8-bit style background image, and 2) to assist with generating all remaining pokemon in the pokedex. It helped with the background image creation because I wanted something unique and didn't want to just grab an image from the internet. It also helped save me from having to do a lot of manual manipulation of the pokedex.js file. I still had to some manual editing, but Chat GPT did most of the leg work.
 
-3. _TODO Your Answer Here_
+3. Yes some problems I encountered: 1) Chat GPT often wanted to create very complex images, and it took ages to refine my query to get the image I ended up using. It's still not exactly what I wanted, but still better than I could have ever made for myself. 2) Chat GPT wouldn't let me ask for the entire pokedex at once. It would provide me with an array containing the first few pokemon, then literally it said "... the rest of the pokemon...". So I ended up retrieving the pokedex entries in smaller batches of about 10 pokemon. This was fine but meant I had to do a bit of manual copying and pasting work.

@@ -1,7 +1,6 @@
 <script>
   let musicEnabled = false;
   const battleSong = new Audio("/Trainer_Battle_Music.mp3");
-  // const lowHpSong = new Audio("/Low_Health.mp3");
 
   function playMusic(musicEnabled) {
     if (musicEnabled === false) { // for some reason checkbox is reversed

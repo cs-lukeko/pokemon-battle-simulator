@@ -7,10 +7,11 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  background-image: url("/background-battle-scene-2.png");
+  background-image: url("/background-battle-scene.png");
   background-color: rgb(5, 28, 69); /* Default in case image is unavailable */
   background-repeat: no-repeat;
   background-size: cover;
+  background-attachment: fixed;
 }
 
 /* * {
